@@ -27,6 +27,28 @@ Start a directive line by entering a `,` at the beginning of the line, and the n
 |stop          |Stops the program from processing the rest of the file, ignoring anything after this line. Files are terminated automatically at the end, so there is no need to use this.|`,stop`|
 |tag           |Sets a marker in the file to be referenced by the `goto` directive. The tag name may be alphanumeric, but may not contain symbols or spaces.|`,tag (tag name)` |
 |goto          |Plays from the specified tag a certain amount of times. |`,goto (tag name) (amount of times)` |
+|set           |Sets a variable
+
+### Variables
+Variables are not lines, but instead can be employed to reuse pieces of information in the music file. Variables can be defined using the `set` directive, and can be inserted anywhere into the code by typing the name of the variable between two braces i.e. `{variable}` Variables are always interpreted literally as the text data they contain. "Expanding" a variable is very similar to a programming [macro](https://en.wikipedia.org/wiki/Macro_(computer_science)).
+
+For example, you could define a BPM at the beginning of the file, and reuse it again to avoid typing it multiple times. This comes with the added advantage of being able to change a single value and modify the BPM for multiple sections of the piece.
+
+Example:
+```
+,set mainbpm 60
+,bpm {mainbpm}
+# notes here
+```
+
+You can also use variables in the music data, for example if you need to reuse a section of notes multiple times, you can put them in a variable and use them inside the piece.
+
+Example:
+```
+,set chorus isoO isoO isoOPOoO
+{chorus}
+{chorus}
+```
 
 ## A full music file
 
@@ -48,7 +70,11 @@ fpufpufp
 ,goto middle 1
 
 ,tag middle2
-dpudpudp
+
+# This line of music is defined inside a variable to demonstrate how they work
+,set mid2 dpudpudp
+{mid2}
+
 ,goto middle2 1
 
 # Extra pauses are denoted with periods, to show the length
