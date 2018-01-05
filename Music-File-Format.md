@@ -27,7 +27,7 @@ Start a directive line by entering a `,` at the beginning of the line, and the n
 |stop          |Stops the program from processing the rest of the file, ignoring anything after this line. Files are terminated automatically at the end, so there is no need to use this.|`,stop`|
 |tag           |Sets a marker in the file to be referenced by the `goto` directive. The tag name may be alphanumeric, but may not contain symbols or spaces.|`,tag (tag name)` |
 |goto          |Plays from the specified tag a certain amount of times. |`,goto (tag name) (amount of times)` |
-|set           |Sets a variable
+|set           |Sets a variable. See below for information on how to use variables. |`,set (variable name) (variable text)` |
 
 ### Variables
 Variables are not lines, but instead can be employed to reuse pieces of information in the music file. Variables can be defined using the `set` directive, and can be inserted anywhere into the code by typing the name of the variable between two braces i.e. `{variable}` Variables are always interpreted literally as the text data they contain. "Expanding" a variable is very similar to a programming [macro](https://en.wikipedia.org/wiki/Macro_(computer_science)).
